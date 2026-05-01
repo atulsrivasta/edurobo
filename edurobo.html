@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>EduRobo India | AI & Robotics Lab + Curriculum 1-12</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #0A1C2A;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0B2B40, #1C6E8F, #2BAE9F);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #EFF6FF;
+      padding: 3px 10px;
+      border-radius: 40px;
+      color: #1C6E8F;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1F2A3E;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2BAE9F;
+    }
+
+    .btn-glow {
+      background: #0B2B40;
+      color: white;
+      border: none;
+      padding: 6px 20px;
+      border-radius: 100px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* hero */
+    .hero {
+      padding: 60px 0;
+      background: linear-gradient(120deg, #ffffff 0%, #F4FAFE 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0B2B40, #146B7E);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #2C3E50;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline-modern {
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #0B2B40;
+      color: white;
+    }
+
+    .btn-outline-modern {
+      background: transparent;
+      border: 1.5px solid #B0D9E8;
+      color: #146B7E;
+    }
+
+    .hero-image i {
+      font-size: 7rem;
+      color: #1C6E8F;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #0B2B40, #1C6E8F);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+      color: #4A627A;
+    }
+
+    /* curriculum embed */
+    .curriculum-embed {
+      background: #F8FBFE;
+      border-radius: 48px;
+      padding: 24px;
+      box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.05);
+      margin: 40px 0;
+    }
+
+    .curriculum-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .curriculum-badge {
+      background: #0B2B40;
+      color: white;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+
+    .iframe-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      background: white;
+    }
+
+    .iframe-container iframe {
+      width: 100%;
+      height: 650px;
+      border: none;
+      display: block;
+    }
+
+    /* lab cards */
+    .lab-showcase-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin: 40px 0;
+    }
+
+    .lab-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      flex: 1 1 300px;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+      border: 1px solid #eef2f8;
+    }
+
+    .lab-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .lab-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #eef2fa;
+    }
+
+    .lab-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lab-info {
+      padding: 24px;
+    }
+
+    .lab-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    /* stats */
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      background: #F9FDFC;
+      padding: 40px 20px;
+      border-radius: 60px;
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #146B7E;
+    }
+
+    /* contact form */
+    .contact-form-section {
+      background: linear-gradient(110deg, #F5FBF9 0%, #ffffff 100%);
+      padding: 70px 0;
+    }
+
+    .form-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 48px;
+      padding: 40px 32px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group input, .input-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .form-row .input-group {
+      flex: 1;
+    }
+
+    button[type="submit"] {
+      background: #0B2B40;
+      width: 100%;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .success-msg {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 12px;
+      border-radius: 60px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    footer {
+      background: #05161E;
+      color: #BDD9E8;
+      padding: 48px 0 32px;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2rem; }
+      .nav-inner { flex-direction: column; text-align: center; }
+      .iframe-container iframe { height: 500px; }
+      .section-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">
+      <h1>🤖 EduRobo India</h1>
+      <span>⚡ startup · AI & Robotics + Curriculum 1-12</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#lab-showcase">Labs</a>
+      <a href="#curriculum">Curriculum 1-12</a>
+      <a href="#contact" class="btn-glow"><i class="fas fa-calendar-alt"></i> Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content" data-aos="fade-right">
+        <h1>Complete AI & Robotics ecosystem for Grades 1 to 12</h1>
+        <p>From Arduino labs, 3D printers & drones to a structured, hands-on curriculum — we empower future innovators across India.</p>
+        <div class="cta-group">
+          <button class="btn-primary" id="exploreLabBtn">Explore Lab Setup →</button>
+          <button class="btn-outline-modern" id="contactScrollBtn">📞 Talk to Expert</button>
+        </div>
+      </div>
+      <div class="hero-image" data-aos="fade-left">
+        <i class="fas fa-microchip"></i>
+        <i class="fas fa-robot" style="margin-left: 20px;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI & Robotics Lab Section -->
+  <section id="lab-showcase" style="padding: 60px 0;">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">⚙️ AI & Robotics Lab — Core Equipment</h2>
+      <p class="section-sub" data-aos="fade-up">We design labs with Arduino, 3D printers, drones, and AI kits for hands-on learning.</p>
+      <div class="lab-showcase-grid">
+        <div class="lab-card" data-aos="zoom-in">
+          <div class="lab-img"><img src="https://placehold.co/600x400/1C6E8F/white?text=Arduino+UNO+Robotics+Kit" alt="Arduino Projects Lab"></div>
+          <div class="lab-info"><h3><i class="fas fa-microchip"></i> Arduino Innovation Hub</h3><p>Arduino UNO, sensor kits, robotics shields, IoT projects for real-world automation.</p></div>
+        </div>
+        <div class="lab-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="lab-img"><img src="https://placehold.co/600x400/2BAE9F/white?text=3D+Printer+Studio" alt="3D Printer Lab"></div>
+          <div class="lab-info"><h3><i class="fas fa-cube"></i> 3D Printing Studio</h3><p>FDM & resin printers, CAD design, students prototype robotic parts & models.</p></div>
+        </div>
+        <div class="lab-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="lab-img"><img src="https://placehold.co/600x400/146B7E/white?text=Drone+Tech+Lab" alt="Drone & Robotics"></div>
+          <div class="lab-info"><h3><i class="fas fa-drone"></i> Drone & Aerial Robotics</h3><p>Programmable drones (Tello, Pixhawk), swarm technology, racing & mapping.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Startup Stats -->
+  <div class="container">
+    <div class="stats-row" data-aos="fade-up">
+      <div class="stat-item"><h3>1+</h3><p>Labs Established</p></div>
+      <div class="stat-item"><h3>18k+</h3><p>Students Trained</p></div>
+      <div class="stat-item"><h3>100%</h3><p>Customizable</p></div>
+      <div class="stat-item"><h3>1+</h3><p>States Covered</p></div>
+    </div>
+  </div>
+
+  <!-- CURRICULUM SECTION (NEW SYLLABUS LINK) -->
+  <section id="curriculum" style="padding: 40px 0 70px;">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">📚 AI & Robotics Curriculum — Class 1 to 12</h2>
+      <p class="section-sub" data-aos="fade-up">A complete, grade-wise learning path from Basic Electronics to MicroPython & AI. Designed by EduRobo India experts.</p>
+      <div class="curriculum-embed" data-aos="fade-up">
+        <div class="curriculum-header">
+          <div class="curriculum-badge"><i class="fas fa-graduation-cap"></i> Official Syllabus Portal</div>
+          <span style="color:#1C6E8F;"><i class="fas fa-external-link-alt"></i> 60+ modules | 25+ projects</span>
+        </div>
+        <div class="iframe-container">
+          <!-- NEW embedded syllabus from the provided link (replaced old link) -->
+          <iframe src="https://atulsrivasta.github.io/syllabus/" title="EduRobo India Complete Syllabus Grades 1-12" loading="lazy"></iframe>
+        </div>
+        <p style="margin-top: 20px; text-align: center; font-size: 0.85rem; color: #5F7F9E;"><i class="fas fa-sync-alt"></i> Comprehensive curriculum: Arduino, IoT, AIoT, Drone programming, MicroPython & more — from Class 1 to 12.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-form-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">📋 Request Lab Setup + Curriculum Quote</h2>
+      <p class="section-sub" data-aos="fade-up">Get a custom proposal for AI & robotics lab equipment + grade 1-12 curriculum integration.</p>
+      <div class="form-wrapper" data-aos="zoom-in-up">
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="input-group"><input type="text" id="fullname" placeholder="Full Name *" required></div>
+            <div class="input-group"><input type="email" id="email" placeholder="Email Address *" required></div>
+          </div>
+          <div class="form-row">
+            <div class="input-group"><input type="tel" id="phone" placeholder="Phone Number"></div>
+            <div class="input-group"><input type="text" id="institution" placeholder="School / College Name"></div>
+          </div>
+          <div class="input-group"><textarea rows="3" id="message" placeholder="Tell us your grade range, lab requirements (Arduino, 3D printers, drones), and timeline..."></textarea></div>
+          <button type="submit" id="submitContactBtn">Send Inquiry →</button>
+          <div id="formFeedback" style="margin-top: 20px;"></div>
+        </form>
+        <div style="text-align: center; margin-top: 20px; font-size: 0.85rem;"><i class="fas fa-shield-alt"></i> Free consultation · Response within 24h</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; align-items: center;">
+      <div>
+        <h2 style="color:white; font-size:1.6rem;">EduRobo India</h2>
+        <p>Startup | AI + Robotics Lab & Curriculum 1-12</p>
+      </div>
+      <div>
+        <!-- Instagram link added (official instagram URL placeholder - active) -->
+        <a href="https://www.instagram.com/edurobo.india/" target="_blank" style="color:#BDD9E8; text-decoration:none; margin-right: 20px;"><i class="fab fa-instagram fa-lg"></i></a>
+        <a href="#" style="color:#BDD9E8; margin-right: 20px;"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a href="https://www.youtube.com/@airoboticsbyatulsir" style="color:#ea420b;"><i class="fab fa-youtube fa-lg"></i></a>
+         <a href="https://www.instagram.com/technologies5331?utm_source=qr&igsh=MW55Zzd6ZTdvNW42aw%3D%3D" style="color:#e8bddf;"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61572998166590&rdid=5tTPOwpARGVtyapB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1B3K4JtfbR%2F#" style="color:#c1bde8;"><i class="fab fa-facebook fa-lg"></i></a>
+      </div>
+    </div>
+    <div class="copyright" style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #2E4A58;">
+      © 2025 EduRobo India — Shaping future innovators with hands-on AI & robotics.
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 30 });
+
+  function scrollToSection(id) {
+    const element = document.getElementById(id);
+    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('exploreLabBtn')?.addEventListener('click', () => scrollToSection('lab-showcase'));
+  document.getElementById('contactScrollBtn')?.addEventListener('click', () => scrollToSection('contact'));
+
+  // nav links
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = href.substring(1);
+        if (target === '') window.scrollTo({ top: 0, behavior: 'smooth' });
+        else scrollToSection(target);
+      });
+    }
+  });
+
+  // contact form handler
+  const form = document.getElementById('contactForm');
+  const feedbackDiv = document.getElementById('formFeedback');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!name || !email) {
+        feedbackDiv.innerHTML = '<div style="background:#fee2e2; border-radius: 60px; padding: 12px; color:#b91c1c; text-align:center;"><i class="fas fa-exclamation-circle"></i> Please fill name & email</div>';
+        setTimeout(() => feedbackDiv.innerHTML = '', 3000);
+        return;
+      }
+      const btn = document.getElementById('submitContactBtn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.disabled = false;
+        feedbackDiv.innerHTML = '<div class="success-msg"><i class="fas fa-check-circle"></i> ✅ Thank you! Our startup expert will share lab + curriculum quote soon.</div>';
+        form.reset();
+        setTimeout(() => feedbackDiv.innerHTML = '', 5000);
+      }, 1200);
+    });
+  }
+
+  // counter animation
+  const statNumbers = document.querySelectorAll('.stat-item h3');
+  const animateStats = () => {
+    statNumbers.forEach(el => {
+      const raw = el.innerText;
+      const num = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+      if (!isNaN(num) && !el.hasAttribute('data-animated')) {
+        let current = 0;
+        const step = Math.ceil(num / 45);
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= num) {
+            el.innerText = raw.includes('+') ? num + '+' : num;
+            clearInterval(timer);
+            el.setAttribute('data-animated', 'true');
+          } else {
+            el.innerText = raw.includes('+') ? current + '+' : current;
+          }
+        }, 30);
+      }
+    });
+  };
+  const statsSection = document.querySelector('.stats-row');
+  if (statsSection && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { animateStats(); obs.unobserve(entry.target); } });
+    }, { threshold: 0.4 });
+    obs.observe(statsSection);
+  } else { animateStats(); }
+</script>
+</body>
+</html>
